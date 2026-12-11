@@ -1,0 +1,16 @@
+.vscode/**
+.vscode-test/**
+.api-client/**
+node_modules/**
+src/**
+webview-ui/**
+test/**
+docs/**
+scripts/**
+esbuild.config.mjs
+tsconfig.json
+vitest.config.ts
+*.ts
+*.map
+*.vsix
+.gitignore

@@ -1,0 +1,7 @@
+node_modules/
+webview-ui/node_modules/
+.api-client/
+dist/
+out/
+*.vsix
+.vscode-test/

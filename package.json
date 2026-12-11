@@ -1,0 +1,277 @@
+{
+  "name": "devxbox-api-client",
+  "displayName": "DevXbox API Client",
+  "description": "DevXbox API Client — Sleek, fast Postman-like REST & CRUD API client inside VS Code with collections, environments, and git-friendly JSON storage.",
+  "version": "0.1.0",
+  "publisher": "devxbox",
+  "author": {
+    "name": "Bhushan Zade",
+    "url": "https://bhushanz.netlify.app/"
+  },
+  "homepage": "https://bhushanz.netlify.app/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bhushanzade/devxbox-api-client.git"
+  },
+  "bugs": {
+    "url": "https://github.com/bhushanzade/devxbox-api-client/issues"
+  },
+  "license": "MIT",
+  "qna": "marketplace",
+  "galleryBanner": {
+    "color": "#111827",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Testing",
+    "Other"
+  ],
+  "keywords": [
+    "devxbox",
+    "rest",
+    "api",
+    "postman",
+    "crud",
+    "http",
+    "client"
+  ],
+  "icon": "resources/icon.png",
+  "activationEvents": [
+    "onView:apiClient.collections",
+    "onView:apiClient.history",
+    "onCommand:apiClient.newRequest",
+    "onCommand:apiClient.newCollection",
+    "onCommand:apiClient.generateCrud",
+    "onCommand:apiClient.selectEnvironment",
+    "onCommand:apiClient.manageSecrets",
+    "onCommand:apiClient.importCurl"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Reading/writing workspace .api-client collections and sending requests using workspace variables requires a trusted workspace."
+    }
+  },
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "api-client-sidebar",
+          "title": "DevXbox API Client",
+          "icon": "resources/activity-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "api-client-sidebar": [
+        {
+          "id": "apiClient.collections",
+          "name": "Collections"
+        },
+        {
+          "id": "apiClient.history",
+          "name": "History"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "apiClient.newRequest",
+        "title": "New API Request",
+        "category": "DevXbox API",
+        "icon": "$(add)"
+      },
+      {
+        "command": "apiClient.newCollection",
+        "title": "New Collection",
+        "category": "DevXbox API",
+        "icon": "$(new-folder)"
+      },
+      {
+        "command": "apiClient.generateCrud",
+        "title": "Generate CRUD Collection",
+        "category": "DevXbox API",
+        "icon": "$(rocket)"
+      },
+      {
+        "command": "apiClient.selectEnvironment",
+        "title": "Select Active Environment",
+        "category": "DevXbox API",
+        "icon": "$(globe)"
+      },
+      {
+        "command": "apiClient.manageSecrets",
+        "title": "Set Secret Variable",
+        "category": "DevXbox API",
+        "icon": "$(key)"
+      },
+      {
+        "command": "apiClient.importCurl",
+        "title": "Import cURL Command",
+        "category": "DevXbox API",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "apiClient.openRequest",
+        "title": "Open Request",
+        "category": "DevXbox API"
+      },
+      {
+        "command": "apiClient.deleteRequest",
+        "title": "Delete Request",
+        "category": "DevXbox API",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "apiClient.deleteCollection",
+        "title": "Delete Collection",
+        "category": "DevXbox API",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "apiClient.clearHistory",
+        "title": "Clear History",
+        "category": "DevXbox API",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "apiClient.refreshCollections",
+        "title": "Refresh Collections",
+        "category": "DevXbox API",
+        "icon": "$(refresh)"
+      }
+    ],
+    "viewsWelcome": [
+      {
+        "view": "apiClient.collections",
+        "contents": "An ~86 KB, zero-telemetry, git-friendly CRUD API client — no login, no cloud lock-in.\n[New API Request](command:apiClient.newRequest)\n[Generate CRUD Collection](command:apiClient.generateCrud)"
+      },
+      {
+        "view": "apiClient.history",
+        "contents": "No requests sent yet. Open or create a request and press Send (Ctrl+Enter)."
+      }
+    ],
+    "walkthroughs": [
+      {
+        "id": "devxbox.gettingStarted",
+        "title": "DevXbox API Client: Zero-Bloat CRUD",
+        "description": "An ~86 KB, zero-telemetry, git-friendly CRUD API client inside VS Code — no login, no cloud lock-in.",
+        "steps": [
+          {
+            "id": "zeroBloat",
+            "title": "Why DevXbox: ~86 KB & Zero Telemetry",
+            "description": "Start testing REST & CRUD APIs immediately with no sign-in or cloud lock-in.",
+            "media": {
+              "markdown": "resources/walkthrough/01-zero-bloat.md"
+            }
+          },
+          {
+            "id": "crudSecrets",
+            "title": "1-Click CRUD & Encrypted Secrets",
+            "description": "Save git-friendly collections in .api-client/ and keep tokens in OS keychain SecretStorage.",
+            "completionEvents": [
+              "onCommand:apiClient.generateCrud"
+            ],
+            "media": {
+              "markdown": "resources/walkthrough/02-crud-and-secrets.md"
+            }
+          },
+          {
+            "id": "roadmap",
+            "title": "Coming Next: Code-to-Request Magic",
+            "description": "CodeLens Send Request above Express, NestJS, FastAPI, and Spring Boot routes + OpenAPI CRUD generation.",
+            "media": {
+              "markdown": "resources/walkthrough/03-roadmap.md"
+            }
+          }
+        ]
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "apiClient.newRequest",
+          "when": "view == apiClient.collections",
+          "group": "navigation"
+        },
+        {
+          "command": "apiClient.generateCrud",
+          "when": "view == apiClient.collections",
+          "group": "navigation"
+        },
+        {
+          "command": "apiClient.selectEnvironment",
+          "when": "view == apiClient.collections",
+          "group": "navigation"
+        },
+        {
+          "command": "apiClient.refreshCollections",
+          "when": "view == apiClient.collections",
+          "group": "navigation"
+        },
+        {
+          "command": "apiClient.newCollection",
+          "when": "view == apiClient.collections",
+          "group": "secondary"
+        },
+        {
+          "command": "apiClient.importCurl",
+          "when": "view == apiClient.collections",
+          "group": "secondary"
+        },
+        {
+          "command": "apiClient.manageSecrets",
+          "when": "view == apiClient.collections",
+          "group": "secondary"
+        },
+        {
+          "command": "apiClient.clearHistory",
+          "when": "view == apiClient.history",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "apiClient.newRequest",
+          "when": "view == apiClient.collections && viewItem == collectionItem",
+          "group": "inline"
+        },
+        {
+          "command": "apiClient.deleteCollection",
+          "when": "view == apiClient.collections && viewItem == collectionItem",
+          "group": "inline"
+        },
+        {
+          "command": "apiClient.deleteRequest",
+          "when": "view == apiClient.collections && viewItem == requestItem",
+          "group": "inline"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build:ext": "node esbuild.config.mjs --production",
+    "build:ui": "npm --prefix webview-ui run build",
+    "build": "npm run typecheck && npm run build:ext && npm run build:ui",
+    "watch:ext": "node esbuild.config.mjs --watch",
+    "watch:ui": "npm --prefix webview-ui run build -- --watch",
+    "test": "vitest run",
+    "package": "npm run build && vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^3.2.2",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "dependencies": {
+    "zod": "^3.24.1"
+  }
+}

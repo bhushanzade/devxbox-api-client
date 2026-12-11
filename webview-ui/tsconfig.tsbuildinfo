@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/types.ts","./src/vscodeapi.ts","./src/components/authpanel.tsx","./src/components/bodyeditor.tsx","./src/components/envdrawer.tsx","./src/components/jsonviewer.tsx","./src/components/keyvaluetable.tsx","./src/components/responsepane.tsx","./src/components/whydevxboxmodal.tsx"],"version":"5.9.3"}
