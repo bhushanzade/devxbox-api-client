@@ -3,7 +3,7 @@
   "displayName": "DevXbox API Client",
   "description": "DevXbox API Client — Sleek, fast Postman-like REST & CRUD API client inside VS Code with collections, environments, and git-friendly JSON storage.",
   "version": "0.1.0",
-  "publisher": "devxbox",
+  "publisher": "bhushanzade",
   "author": {
     "name": "Bhushan Zade",
     "url": "https://bhushanz.netlify.app/"
