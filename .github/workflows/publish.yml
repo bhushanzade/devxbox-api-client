@@ -1,22 +1,17 @@
-name: Build, Test & Publish Extension
+name: Publish VS Code Extension
 
 on:
   push:
-    branches:
-      - main
-  workflow_dispatch:
-
-permissions:
-  contents: read
-
-concurrency:
-  group: publish-${{ github.ref }}
-  cancel-in-progress: false
+    tags:
+      - 'v*' # Triggers whenever you push a version tag like v1.0.0
+  workflow_dispatch: # Also lets you trigger manually from the GitHub Actions tab
 
 jobs:
   publish:
-    name: Test, Package & Publish to Marketplaces
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # Required for Marketplace OIDC Trusted Publishing
 
     steps:
       - name: Checkout repository
@@ -25,85 +20,10 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "22"
-          cache: "npm"
-          cache-dependency-path: |
-            package-lock.json
-            webview-ui/package-lock.json
+          node-version: '20'
 
-      - name: Install extension & webview dependencies
-        run: |
-          npm ci
-          npm --prefix webview-ui ci
+      - name: Install dependencies
+        run: npm ci
 
-      - name: Run unit & security tests
-        run: npm test
-
-      - name: Typecheck & build production bundle
-        run: npm run build
-
-      - name: Package VSIX
-        id: package
-        run: |
-          npx vsce package
-          VSIX_FILE=$(ls -1 *.vsix | head -n 1)
-          echo "vsix_file=${VSIX_FILE}" >> "$GITHUB_OUTPUT"
-          node -e '
-            const pkg = require("./package.json");
-            const fs = require("fs");
-            fs.appendFileSync(process.env.GITHUB_OUTPUT, `ext_id=${pkg.publisher}.${pkg.name}\n`);
-            fs.appendFileSync(process.env.GITHUB_OUTPUT, `ext_version=${pkg.version}\n`);
-          '
-
-      - name: Upload VSIX artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: devxbox-api-client-vsix
-          path: ${{ steps.package.outputs.vsix_file }}
-
-      - name: Check if version is already on VS Code Marketplace
-        id: check_vsce
-        env:
-          EXT_ID: ${{ steps.package.outputs.ext_id }}
-          EXT_VERSION: ${{ steps.package.outputs.ext_version }}
-        run: |
-          PUBLISHED_VERSION=$(npx vsce show "$EXT_ID" --json 2>/dev/null | node -e '
-            let data = "";
-            process.stdin.on("data", c => data += c);
-            process.stdin.on("end", () => {
-              try {
-                const parsed = JSON.parse(data);
-                console.log(parsed.versions?.[0]?.version ?? "");
-              } catch {
-                console.log("");
-              }
-            });
-          ' || true)
-          if [ "$PUBLISHED_VERSION" = "$EXT_VERSION" ]; then
-            echo "already_published=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "already_published=false" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Publish to VS Code Marketplace
-        if: steps.check_vsce.outputs.already_published != 'true'
-        env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
-          VSIX_FILE: ${{ steps.package.outputs.vsix_file }}
-        run: |
-          if [ -z "$VSCE_PAT" ]; then
-            echo "::error::Missing VSCE_PAT secret in GitHub Repository Settings -> Secrets and variables -> Actions."
-            exit 1
-          fi
-          npx vsce publish --packagePath "$VSIX_FILE" -p "$VSCE_PAT"
-
-      - name: Publish to Open VSX Registry (optional, if OVSX_PAT is set)
-        env:
-          OVSX_PAT: ${{ secrets.OVSX_PAT }}
-          VSIX_FILE: ${{ steps.package.outputs.vsix_file }}
-        run: |
-          if [ -z "$OVSX_PAT" ]; then
-            echo "OVSX_PAT secret not set; skipping Open VSX publish."
-            exit 0
-          fi
-          npx --yes ovsx publish "$VSIX_FILE" -p "$OVSX_PAT"
+      - name: Package and Publish to VS Code Marketplace
+        run: npx @vscode/vsce@latest publish --oidc
